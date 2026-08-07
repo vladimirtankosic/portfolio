@@ -94,8 +94,8 @@ const PROJECTS = [
   },
   {
     id: 'crypto-casino',
-    thumbnail: 'MF-thumbnail-1.png',
-    gallery: ['MF-111.png', 'MF-222.png', 'MF-333.png', 'MF-444.png'],
+    thumbnail: 'MF-thumbnail-2.png',
+    gallery: ['MF-111.png', 'MF-222.png', 'MF-333.png', 'MF-444.png', 'MF-555.png'],
   },
 ];
 
