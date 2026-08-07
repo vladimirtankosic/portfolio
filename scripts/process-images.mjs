@@ -19,8 +19,8 @@ import { fileURLToPath } from 'url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'public', 'projects');
 
-const THUMB   = { w: 1200, h: 900  };   // 4:3
-const GALLERY = { w: 1600, h: 1000 };   // 16:10
+const THUMB = { w: 1200, h: 900 }; // 4:3
+const GALLERY = { w: 1600, h: 1000 }; // 16:10
 const QUALITY = 82;
 
 const PROJECTS = [
@@ -38,8 +38,12 @@ const PROJECTS = [
     id: 'onboarding-missions',
     thumbnail: 'missions-thumbnail.png',
     gallery: [
-      'missions-1.png', 'missions-2.png', 'missions-3.png',
-      'missions-4.png', 'missions-5.png', 'missions-6.png',
+      'missions-1.png',
+      'missions-2.png',
+      'missions-3.png',
+      'missions-4.png',
+      'missions-5.png',
+      'missions-6.png',
     ],
   },
   {
@@ -51,8 +55,11 @@ const PROJECTS = [
     id: 'casino-banking',
     thumbnail: 'banking-thumbnail.png',
     gallery: [
-      'banking-1.png', 'banking-2.png', 'banking-3.png',
-      'banking-qd-1.png', 'banking-qd-2.png',
+      'banking-1.png',
+      'banking-2.png',
+      'banking-3.png',
+      'banking-qd-1.png',
+      'banking-qd-2.png',
     ],
   },
   {
@@ -87,8 +94,8 @@ const PROJECTS = [
   },
   {
     id: 'crypto-casino',
-    thumbnail: 'MF-thumbnail.png',
-    gallery: ['MF-2.png', 'MF-3.png', 'MF-4.png', 'MF-11.png'],
+    thumbnail: 'MF-thumbnail-1.png',
+    gallery: ['MF-111.png', 'MF-222.png', 'MF-333.png', 'MF-444.png'],
   },
 ];
 
@@ -105,8 +112,8 @@ async function toWebP(srcFile, destFile, w, h) {
 }
 
 let converted = 0;
-let skipped   = 0;
-const allOk   = [];
+let skipped = 0;
+const allOk = [];
 
 for (const project of PROJECTS) {
   const outDir = join(SRC, project.id);
@@ -117,7 +124,8 @@ for (const project of PROJECTS) {
   const thumbOk = await toWebP(
     join(SRC, project.thumbnail),
     join(outDir, 'thumbnail.webp'),
-    THUMB.w, THUMB.h,
+    THUMB.w,
+    THUMB.h,
   );
   if (thumbOk) {
     console.log(`   ✓  thumbnail.webp  ${THUMB.w}×${THUMB.h}`);
@@ -131,7 +139,8 @@ for (const project of PROJECTS) {
     const ok = await toWebP(
       join(SRC, project.gallery[i]),
       join(outDir, `${i + 1}.webp`),
-      GALLERY.w, GALLERY.h,
+      GALLERY.w,
+      GALLERY.h,
     );
     if (ok) {
       console.log(`   ✓  ${i + 1}.webp  ${GALLERY.w}×${GALLERY.h}`);
@@ -160,4 +169,4 @@ if (allProjectsOk) {
   console.warn('\n⚠   Some files were missing — source PNGs kept for safety.');
 }
 
-console.log(`\n${ allProjectsOk ? '✅' : '⚠ '} Done — ${converted} converted, ${skipped} skipped`);
+console.log(`\n${allProjectsOk ? '✅' : '⚠ '} Done — ${converted} converted, ${skipped} skipped`);
