@@ -50,7 +50,7 @@ export function About() {
             <div className={styles.left}>
               <div className={styles.imageWrapper}>
                 <Image
-                  src="/vt.jpg"
+                  src="/vt.webp"
                   alt="Vladimir Tankosic – Frontend Developer"
                   fill
                   className={styles.image}
