@@ -155,7 +155,7 @@ export function StickyActions() {
 
         {/* ─── Download CV ─── */}
         <motion.a
-          href="/cv/VladimirTankosicCV.pdf"
+          href="/cv/Vladimir-Tankosic-CV.pdf"
           download
           className={styles.btn}
           aria-label={t('stickyActions.downloadCv')}

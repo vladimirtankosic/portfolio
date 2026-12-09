@@ -3,7 +3,7 @@ import type { ExperienceItem } from '@/types';
 export const experienceItems: ExperienceItem[] = [
   {
     title: 'Frontend Developer',
-    company: 'Gemini Infotech',
+    company: 'Anden Online N.V. Casinos',
     period: 'December 2021 – Present',
     current: true,
     description:
